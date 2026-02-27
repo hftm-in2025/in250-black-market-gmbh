@@ -12,5 +12,5 @@ Das hier ist das Repository für das Projekt der Black Market Software GmbH. Nac
 
 - [x] Aufgabe 1: Repository Setup
 - [x] Aufgabe 2: Dokumentation
-- [ ] Aufgabe 3: Hauptseite erstellen
+- [x] Aufgabe 3: Hauptseite erstellen
 - [ ] ...
