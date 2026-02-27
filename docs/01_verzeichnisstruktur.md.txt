@@ -1,9 +1,0 @@
-# Verzeichnisstruktur
-
-Hier eine kurze Übersicht, wie ich die Ordner gedacht habe:
-
-- docs: Alle Dokumentationen, wie diese hier.
-- src: Der eigentliche code, also die Python-Sachen.
-- img: Bilder, die im Projekt gebraucht werden.
-- archive: Alte Word-Dokumente, die vielleicht noch nützlich sind.
-- secrets: Geheime Sachen wie Passwörter.
