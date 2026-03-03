@@ -1,4 +1,4 @@
-#Verzeichnis
+#Verzeichnisstruktur
 
 ##docs
     Enthält Dokumentationen des Projekts.
@@ -17,6 +17,8 @@
 
 ##Webseite
     Enthält alle Datei der Webseite.
+
+
 
 
 
