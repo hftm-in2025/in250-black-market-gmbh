@@ -1,0 +1,10 @@
+# Secrets & Credentials
+secrets/
+*.env
+*.json
+*.yml
+*.yaml
+
+# Ausnahme für GitHub Actions
+!.github/
+!.github/**
