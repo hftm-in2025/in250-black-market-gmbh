@@ -5,12 +5,302 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Black Market Software GmbH</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
-        h1 { color: darkred; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --red: #c0392b;
+            --red-dark: #96281b;
+            --grey: #1a1a1a;
+            --grey-mid: #2c2c2c;
+            --text: #e8e8e8;
+            --text-muted: #888;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text);
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--grey);
+            border-bottom: 2px solid var(--red);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background-color: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--red);
+        }
+
+        /* HERO */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                    repeating-linear-gradient(
+                            0deg,
+                            transparent,
+                            transparent 39px,
+                            var(--grey-mid) 39px,
+                            var(--grey-mid) 40px
+                    ),
+                    repeating-linear-gradient(
+                            90deg,
+                            transparent,
+                            transparent 39px,
+                            var(--grey-mid) 39px,
+                            var(--grey-mid) 40px
+                    );
+            opacity: 0.15;
+        }
+
+        .hero-tag {
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 72px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            text-transform: uppercase;
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: var(--red);
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 500px;
+            line-height: 1.8;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--red);
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 36px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--red-dark);
+        }
+
+        /* SERVICES */
+        .services {
+            background-color: var(--grey);
+            border-top: 1px solid var(--grey-mid);
+            padding: 60px 40px;
+        }
+
+        .services-title {
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--red);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1px;
+            max-width: 960px;
+            margin: 0 auto;
+            border: 1px solid var(--grey-mid);
+        }
+
+        .card {
+            background-color: var(--black);
+            padding: 32px 28px;
+            border-right: 1px solid var(--grey-mid);
+        }
+
+        .card:last-child {
+            border-right: none;
+        }
+
+        .card-icon {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: var(--red);
+        }
+
+        .card h3 {
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--black);
+            border-top: 2px solid var(--grey-mid);
+            padding: 24px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer p {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        footer .footer-right {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+
+        footer .footer-right span {
+            color: var(--red);
+        }
     </style>
 </head>
 <body>
-    <h1>Willkommen bei Black Market Software GmbH</h1>
-    <p>Hier entsteht die beste Software mit der höchsten Sicherheit!</p>
+
+<header>
+    <div class="logo">
+        <div class="logo-mark">B</div>
+        <div class="logo-text">Black Market Software</div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-tag">// Software &amp; Sicherheit seit 2010</div>
+    <h1>Software<br>die <span>wirkt.</span></h1>
+    <p>Black Market Software GmbH entwickelt massgeschneiderte Softwarelösungen mit höchsten Sicherheitsstandards — zuverlässig, schnell und ohne Kompromisse.</p>
+    <a href="#" class="btn">Kontakt aufnehmen</a>
+</section>
+
+<section class="services">
+    <div class="services-title">// Unsere Leistungen</div>
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">[01]</div>
+            <h3>Softwareentwicklung</h3>
+            <p>Individuelle Lösungen für Web, Desktop und Mobile — nach Ihren Anforderungen gebaut.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">[02]</div>
+            <h3>IT-Sicherheit</h3>
+            <p>Penetrationstests, Sicherheitsaudits und Schwachstellenanalysen für Ihre Infrastruktur.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">[03]</div>
+            <h3>Beratung</h3>
+            <p>Technische Beratung von der Konzeption bis zur Umsetzung — pragmatisch und direkt.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">[04]</div>
+            <h3>Support</h3>
+            <p>Langfristiger Betrieb und Wartung Ihrer Systeme mit definierten Reaktionszeiten.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Black Market Software GmbH — Alle Rechte vorbehalten</p>
+    <div class="footer-right">Status: <span>ONLINE</span></div>
+</footer>
+
 </body>
 </html>
